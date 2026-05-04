@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .counter-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #007bff;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Counter App</h1>
+        <div class="counter-display">0</div>
+        <button id="decrementBtn">➖ Decrease</button>
+        <button id="incrementBtn">➕ Increase</button>
+    </div>
+
+    <script>
+        let counter=0;
+        document.querySelector('#incrementBtn').addEventListener('click',function(){
+            counter=counter+1;
+            updateDisplay();
+        });
+        document.querySelector('#decrementBtn').addEventListener('click',function(){
+            counter=counter-1;
+            updateDisplay();
+        });
+        function updateDisplay(){
+            document.querySelector('.counter-display').textContent=counter;
+        }
+    </script>
+</body>
+</html>
